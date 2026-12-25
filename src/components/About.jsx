@@ -26,7 +26,7 @@ export default function About() {
                 src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${n}/${n}-original.svg`} />
             ))}
           </div>
-          <a href="https://drive.google.com/file/d/1Sx67kpOJG7dUgOTCzrwZbt4NA10qXgi3/view?usp=drive_link" target="_blank" rel="noreferrer"
+          <a href="https://drive.google.com/file/d/116SrzD961XOtKnHUxDyZIVYLsoIXdgNv/view?usp=drive_link" target="_blank" rel="noreferrer"
             className="inline-block mt-8 px-6 py-3 rounded-full bg-gray-900 text-xs font-bold">Download CV</a>
         </div>
       </div>
