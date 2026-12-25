@@ -1,0 +1,22 @@
+.fx{opacity:0;transform:translateY(60px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.fx.on{opacity:1;transform:none}
+.hang{background:#e8142c;border-radius:18px;padding:12px 6px 6px;width:min(260px,100%);opacity:0;transform:translateY(90px) rotate(14deg);transition:all 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px #e8142c55;position:relative}
+.hang.on{opacity:1;transform:rotate(var(--r))}
+.hang>div{background:#e8142c;color:#fff;border-radius:12px;padding:24px 20px;transition:background 1s .5s,color 1s .5s}
+.hang.on>div{background:#f6f6f6;color:#111}
+.hang:before{content:'';position:absolute;top:8px;left:50%;width:11px;height:11px;border-radius:50%;background:#ddd;z-index:1}
+.swing{transform-origin:top center;animation:swing 4s ease-in-out infinite}
+.hand{font-family:'Caveat',cursive;font-size:1.8rem;color:#555;transform:rotate(4deg)}
+body, body *:not(.hand,.font-mono,.font-mono *,[style*="Caveat"]){font-family:'Segoe UI',system-ui,-apple-system,sans-serif!important}
+.loader{position:fixed;inset:0;z-index:100;background:#ec1630;display:flex;align-items:center;justify-content:center;animation:lift .7s 2.9s cubic-bezier(.77,0,.18,1) forwards}
+.loader h1{font-size:4rem;font-weight:900;line-height:1.3;color:transparent;-webkit-background-clip:text;background-clip:text;
+background-color:rgba(0,0,0,.18);background-repeat:repeat-x;background-size:2em 2.6em;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 10Q25 0 50 10T100 10V130H0Z'/%3E%3C/svg%3E");
+animation:fill 2.6s .1s ease-in-out both}
+.loader h1 span{-webkit-text-fill-color:#000}
+@keyframes fill{from{background-position:0 1.3em}to{background-position:6em -.3em}}
+@keyframes lift{to{transform:translateY(-100%)}}
+@media (min-width:768px){html{font-size:18px}}
+.drop>div{opacity:0}
+.drop.on>div{animation:drop 1.4s ease-out both}
+@keyframes drop{0%{opacity:0;transform:translateY(-500px)}45%{opacity:1;transform:translateY(0)}62%{transform:translateY(-70px)}78%{transform:translateY(0)}89%{transform:translateY(-22px)}100%{opacity:1;transform:translateY(0)}}

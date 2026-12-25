@@ -1,366 +1,445 @@
 @import "tailwindcss";
 
-/* --- PREMIUM THEME FOUNDATION --- */
+/* ===== GOOGLE FONTS loaded via HTML link tag ===== */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --red: #ff2a2a;
+  --red-dark: #e02424;
+  --red-deeper: #b81d1d;
+  --dark: #000000;
+  --dark-nav: #0a0a0a;
+  --white: #ffffff;
+  --off-white: #f9fafb;
+  --gray-bg: #f3f4f6;
+  --text-dark: #111827;
+  --text-muted: #4b5563;
+}
+
+/* ===== RESET ===== */
+
+
+html { scroll-behavior: smooth; }
+
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #030303;
-  /* Deep jet black */
-  color: #ffffff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  scroll-behavior: smooth;
+/* ===== CUSTOM CURSOR ===== */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid rgba(255,42,42,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.12s ease;
 }
 
-/* Custom Minimal Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f0f0f0; }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
+
+/* ===== HEADER ===== */
+.header-solid {
+  background: var(--dark-nav);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
 }
 
-::-webkit-scrollbar-track {
-  background: #030303;
+/* ===== HERO ===== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background: var(--dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border-radius: 10px;
+/* ===== ABOUT SECTION ===== */
+.about-section {
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 0;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #4a4a4a;
-}
-
-/* --- PREMIUM UTILITIES --- */
-.glass-panel {
-  background: rgba(15, 15, 15, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-}
-
-.glass-pill {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-}
-
-/* Animated Flowing Gradient Text */
-.text-gradient {
-  background: linear-gradient(to right,
-      #60a5fa,
-      /* blue-400 */
-      #a78bfa,
-      /* violet-400 */
-      #f472b6,
-      /* pink-400 */
-      #60a5fa);
-  background-size: 300% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: gradient-flow 6s linear infinite;
-}
-
-@keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  100% {
-    background-position: 300% 50%;
-  }
-}
-
-/* --- ADVANCED ANIMATIONS --- */
-
-/* Aurora Ambient Background */
-.aurora-bg {
+.about-wave {
   position: absolute;
-  top: 0;
+  bottom: -1px;
   left: 0;
   right: 0;
-  bottom: 0;
-  overflow: hidden;
-  z-index: 0;
+}
+
+/* ===== HANGING CARD ===== */
+.hanging-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hanging-card .cord {
+  width: 3px;
+  height: 60px;
+  background: #1a1a2e;
+  margin: 0 auto;
+}
+
+.hanging-card .frame {
+  background: #1a1a2e;
+  border-radius: 8px;
+  padding: 10px 10px 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  max-width: 280px;
+}
+
+.hanging-card .frame img {
+  border-radius: 4px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Star decoration */
+.star-decoration {
+  position: absolute;
+  color: rgba(0,0,0,0.25);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ===== EXPERTISE / SKILLS SECTIONS ===== */
+.light-section {
+  background: #f8f8f8;
+  position: relative;
+}
+
+.grid-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
   pointer-events: none;
 }
 
-.aurora-bg::before,
-.aurora-bg::after {
-  content: "";
-  position: absolute;
-  width: 60vw;
-  height: 60vh;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-  animation: aurora-move 20s ease-in-out infinite alternate;
-}
-
-.aurora-bg::before {
-  background: #60a5fa;
-  top: -20%;
-  left: -10%;
-}
-
-.aurora-bg::after {
-  background: #a78bfa;
-  bottom: -20%;
-  right: -10%;
-  animation-delay: -10s;
-}
-
-@keyframes aurora-move {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate(10%, 15%) scale(1.2);
-  }
-
-  100% {
-    transform: translate(-10%, -10%) scale(0.9);
-  }
-}
-
-/* --- PREMIUM CARDS (Animated Borders & 3D) --- */
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0turn;
-}
-
-.premium-card {
+.expertise-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
   position: relative;
-  border-radius: 1.5rem;
-  background: #0a0a0a;
-  z-index: 1;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.premium-card::before,
-.premium-card::after {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 1.6rem;
-  background: conic-gradient(from var(--border-angle),
-      transparent 20%,
-      rgba(255, 255, 255, 0.1) 40%,
-      #a78bfa 50%,
-      #f472b6 60%,
-      transparent 80%);
-  z-index: -1;
-  animation: rotate-border 4s linear infinite;
-  opacity: 0;
-  transition: opacity 0.5s ease;
+.expertise-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12);
 }
 
-.premium-card::after {
-  filter: blur(15px);
-  opacity: 0;
+.expertise-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+  font-style: italic;
 }
 
-.premium-card:hover::before {
-  opacity: 1;
-}
-
-.premium-card:hover::after {
-  opacity: 0.6;
-}
-
-@keyframes rotate-border {
-  to {
-    --border-angle: 1turn;
-  }
-}
-
-/* Perspective Context */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-/* Floating Elements */
-.float-element {
-  animation: float-soft 6s ease-in-out infinite;
-}
-
-@keyframes float-soft {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-15px);
-  }
-}
-
-/* --- Solar System Orbit Animations --- */
-.solar-system {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
+/* ===== SKILL PILLS ===== */
+.skill-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: default;
+  transition: all 0.25s ease;
+  background: white;
 }
 
-/* Center "Sun" Profile Image */
-.sun-profile {
-  position: relative;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  z-index: 20;
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 50px rgba(96, 165, 250, 0.4), inset 0 0 20px rgba(167, 139, 250, 0.3);
+.skill-pill:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255,42,42,0.08);
+  transform: translateY(-2px);
+}
+
+/* ===== PROJECT CARDS ===== */
+.project-card {
+  background: white;
+  border-radius: 16px;
   overflow: hidden;
-  transition: all 0.5s ease;
-}
-
-.sun-profile:hover {
-  box-shadow: 0 0 80px rgba(96, 165, 250, 0.6), inset 0 0 30px rgba(167, 139, 250, 0.5);
-  transform: scale(1.05);
-}
-
-/* Orbital Rings */
-.orbit-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Inner Orbit (Fast) */
-.orbit-ring-1 {
-  width: 260px;
-  height: 260px;
-  animation: spin-orbit 15s linear infinite;
-  z-index: 15;
-}
-
-/* Middle Orbit (Medium) */
-.orbit-ring-2 {
-  width: 360px;
-  height: 360px;
-  animation: spin-orbit-reverse 25s linear infinite;
-  z-index: 10;
-}
-
-/* Outer Orbit (Slow) */
-.orbit-ring-3 {
-  width: 480px;
-  height: 480px;
-  animation: spin-orbit 35s linear infinite;
-  z-index: 5;
-}
-
-/* Planets (Icons) */
-.planet {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
-  background: rgba(15, 15, 15, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0,0,0,0.08);
   transition: all 0.3s ease;
 }
 
-/* Counter-rotate planets to stay upright */
-.orbit-ring-1 .planet {
-  animation: spin-orbit-reverse 15s linear infinite;
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  border-color: rgba(255,42,42,0.2);
 }
 
-.orbit-ring-2 .planet {
-  animation: spin-orbit 25s linear infinite;
+/* ===== CONTACT SECTION ===== */
+.contact-section {
+  background: var(--dark);
 }
 
-.orbit-ring-3 .planet {
-  animation: spin-orbit-reverse 35s linear infinite;
-}
-
-.planet:hover {
-  transform: translateX(-50%) scale(1.2);
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
-  z-index: 30;
-}
-
-.planet span {
-  font-weight: 800;
-  font-size: 11px;
+.contact-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255,255,255,0.4);
   color: white;
-  letter-spacing: 0.5px;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
 }
 
-/* Multiple planets on the same ring */
-.planet.pos-2 {
-  top: auto;
-  bottom: -20px;
+.contact-input::placeholder { color: rgba(255,255,255,0.55); }
+.contact-input:focus { border-bottom-color: white; }
+
+/* ===== BUTTONS ===== */
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.8rem 2rem;
+  border-radius: 100px;
+  background: white;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.planet.pos-3 {
-  top: 50%;
-  left: -20px;
-  transform: translateY(-50%);
+.btn-white:hover {
+  background: var(--text-dark);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
 }
 
-.planet.pos-4 {
-  top: 50%;
-  left: auto;
-  right: -20px;
-  transform: translateY(-50%);
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.8rem 2rem;
+  border-radius: 100px;
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1.5px solid white;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* Counter-rotations for side planets */
-.orbit-ring-2 .planet.pos-3,
-.orbit-ring-2 .planet.pos-4 {
-  animation: spin-orbit-reverse-side 25s linear infinite;
+.btn-outline-white:hover {
+  background: white;
+  color: var(--red);
+  transform: translateY(-2px);
 }
 
-@keyframes spin-orbit {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.75rem;
+  border-radius: 100px;
+  background: var(--dark-nav);
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-@keyframes spin-orbit-reverse {
-  0% {
-    transform: rotate(360deg);
-  }
-
-  100% {
-    transform: rotate(0deg);
-  }
+.btn-dark:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,38,26,0.35);
 }
 
-@keyframes spin-orbit-reverse-side {
-  0% {
-    transform: translateY(-50%) rotate(360deg);
-  }
+/* ===== NAV PILLS ===== */
+.nav-link {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background: none;
+  border: none;
+  padding: 0;
+}
 
-  100% {
-    transform: translateY(-50%) rotate(0deg);
-  }
+.nav-link:hover, .nav-link.active { color: white; }
+.nav-link-dark {
+  color: rgba(30,30,30,0.7);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.nav-link-dark:hover, .nav-link-dark.active { color: var(--text-dark); }
+
+/* ===== DASHED LINE (connector) ===== */
+.dashed-connector {
+  position: absolute;
+  border: none;
+  border-top: 2px dashed rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes scroll-arrow {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ===== REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ===== SECTION TAGS ===== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== FLIP CARD (Certifications) ===== */
+.flip-card {
+  perspective: 1000px;
+  height: 220px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.flip-card-front { background: white; }
+.flip-card-back {
+  background: var(--dark-nav);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+/* ===== LOADING ===== */
+.loading-bar-fill {
+  animation: loading-fill 2.2s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes loading-fill {
+  0% { width: 0%; }
+  30% { width: 35%; }
+  60% { width: 65%; }
+  85% { width: 85%; }
+  100% { width: 100%; }
+}
+
+/* ===== CUSTOM LAYOUT CORRECTION TO CENTERING ALL CONTAINER ELEMENTS ===== */
+.max-w-7xl {
+  max-width: 80rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
 }

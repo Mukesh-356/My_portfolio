@@ -1,115 +1,182 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const Header = ({ activeSection, setActiveSection }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const navItems = [
     { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'expertise', label: 'Expertise' },
+    { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'contact', label: 'Contact' },
   ];
 
-  const scrollToSection = (sectionId) => {
-    setActiveSection(sectionId);
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    setIsMobileMenuOpen(false);
+  const scrollTo = (id) => {
+    setActiveSection(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMobileOpen(false);
   };
 
+  const isDarkSection = activeSection === 'home' || activeSection === 'contact';
+  
+  // Adaptive header styles
+  const headerBg = scrolled
+    ? (isDarkSection ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.85)')
+    : (activeSection === 'home' ? 'transparent' : (isDarkSection ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.85)'));
+
+  const headerBorder = scrolled
+    ? (isDarkSection ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.06)')
+    : 'none';
+
+  const logoColor = isDarkSection ? 'white' : 'black';
+  const navColorDefault = isDarkSection ? 'rgba(255, 255, 255, 0.65)' : 'rgba(17, 24, 39, 0.65)';
+  const navColorActive = isDarkSection ? 'white' : 'black';
+
   return (
-    <div className="flex justify-center w-full fixed top-6 z-50 px-4 pointer-events-none">
-      <header className={`w-full max-w-5xl transition-all duration-500 rounded-full pointer-events-auto ${isScrolled
-          ? 'glass-pill py-3 px-8 shadow-[0_8px_32px_rgba(0,0,0,0.4)]'
-          : 'bg-transparent py-5 px-8'
-        }`}>
-        <nav className="flex items-center justify-between">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 backdrop-blur-md"
+      style={{
+        background: headerBg,
+        borderBottom: headerBorder,
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between" style={{ height: 72 }}>
+        {/* Logo */}
+        <button
+          onClick={() => scrollTo('home')}
+          className="flex items-center gap-0.5 font-black text-2xl tracking-tight transition-colors duration-500"
+          style={{
+            color: logoColor,
+            fontFamily: "'Syne', sans-serif",
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            padding: 0,
+          }}
+        >
+          Mukesh<span style={{ color: '#ff2a2a' }}>.</span>
+        </button>
 
-          {/* Logo */}
-          <div className="flex items-center space-x-4">
-            <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center border border-white/20 backdrop-blur-md shadow-inner">
-              <span className="text-white font-bold text-sm tracking-wider">MA</span>
-            </div>
-            <span className="text-lg font-bold text-white tracking-[0.2em] uppercase">Mukesh A</span>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-10">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`relative font-medium text-xs tracking-[0.2em] uppercase transition-all duration-300 py-2 ${activeSection === item.id
-                    ? 'text-white'
-                    : 'text-gray-400 hover:text-white'
-                  }`}
-              >
-                {item.label}
-                {activeSection === item.id && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full shadow-[0_0_8px_white]"></span>
-                )}
-              </button>
-            ))}
-
-            {/* Resume Button */}
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {navItems.map(item => (
             <button
-              onClick={() => window.open('https://drive.google.com/file/d/1Sx67kpOJG7dUgOTCzrwZbt4NA10qXgi3/view?usp=drive_link', '_blank')}
-              className="relative group px-6 py-2.5 rounded-full font-semibold text-xs tracking-widest uppercase transition-all duration-300 overflow-hidden border border-white/20 hover:border-white/50"
+              key={item.id}
+              onClick={() => scrollTo(item.id)}
+              className="text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 relative py-1"
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                color: activeSection === item.id ? navColorActive : navColorDefault,
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+              }}
             >
-              <span className="absolute inset-0 w-full h-full bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-              <span className="relative text-white drop-shadow-md">Resume</span>
+              {item.label}
+              {activeSection === item.id && (
+                <span
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full"
+                  style={{ background: '#ff2a2a' }}
+                />
+              )}
             </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-white p-2 focus:outline-none"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            <div className="w-6 h-6 flex flex-col justify-center space-y-1.5">
-              <span className={`w-6 h-0.5 bg-white rounded transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-                }`}></span>
-              <span className={`w-6 h-0.5 bg-white rounded transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : 'opacity-100'
-                }`}></span>
-              <span className={`w-6 h-0.5 bg-white rounded transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-                }`}></span>
-            </div>
-          </button>
+          ))}
         </nav>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full mt-4 glass-panel rounded-3xl overflow-hidden animate-fade-in shadow-2xl">
-            <div className="px-6 py-8 space-y-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`block w-full text-center py-4 font-medium text-sm tracking-widest uppercase transition-all duration-300 rounded-xl ${activeSection === item.id
-                      ? 'bg-white/10 text-white'
-                      : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                    }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <button
-                onClick={() => window.open('https://drive.google.com/file/d/1Sx67kpOJG7dUgOTCzrwZbt4NA10qXgi3/view?usp=drive_link', '_blank')}
-                className="w-full mt-4 bg-white text-black hover:bg-gray-200 py-4 rounded-xl font-bold tracking-wider uppercase transition-all duration-300"
-              >
-                Resume
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-    </div>
+        {/* Hire Me Button */}
+        <div className="hidden lg:flex items-center">
+          <button
+            onClick={() => scrollTo('contact')}
+            className="px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 transform hover:-translate-y-0.5"
+            style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              backgroundColor: isDarkSection ? 'rgba(255, 255, 255, 0.1)' : '#111827',
+              color: 'white',
+              border: isDarkSection ? '1px solid rgba(255, 255, 255, 0.2)' : 'none',
+              cursor: 'pointer',
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.backgroundColor = '#ff2a2a';
+              e.currentTarget.style.boxShadow = '0 10px 25px rgba(255, 42, 42, 0.3)';
+              e.currentTarget.style.borderColor = 'transparent';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.backgroundColor = isDarkSection ? 'rgba(255, 255, 255, 0.1)' : '#111827';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.borderColor = isDarkSection ? 'rgba(255, 255, 255, 0.2)' : 'none';
+            }}
+          >
+            Hire Me
+          </button>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="lg:hidden flex flex-col gap-1.5 p-2 transition-colors duration-500"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+        >
+          {[0, 1, 2].map(i => (
+            <span
+              key={i}
+              className="block w-6 h-0.5 rounded transition-all duration-300"
+              style={{
+                background: logoColor,
+              }}
+            />
+          ))}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div
+          className="transition-all duration-500"
+          style={{
+            background: isDarkSection ? '#0a0a0a' : '#ffffff',
+            borderTop: isDarkSection ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.06)',
+            padding: '1rem 1.5rem',
+          }}
+        >
+          {navItems.map(item => (
+            <button
+              key={item.id}
+              onClick={() => scrollTo(item.id)}
+              className="block w-full text-left py-3 font-semibold text-sm transition-colors duration-300"
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                color: activeSection === item.id ? navColorActive : navColorDefault,
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                borderBottom: isDarkSection ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.04)',
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={() => scrollTo('contact')}
+            className="w-full mt-4 py-3 rounded-full text-xs font-bold tracking-wider text-white bg-[#ff2a2a] transition-all duration-300"
+            style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              cursor: 'pointer',
+            }}
+          >
+            Hire Me
+          </button>
+        </div>
+      )}
+    </header>
   );
 };
 

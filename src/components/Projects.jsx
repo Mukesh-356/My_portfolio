@@ -1,190 +1,190 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+import { ExternalLink } from 'lucide-react';
+
+const featuredProjects = [
+  {
+    title: 'ZenGrow',
+    category: 'SaaS • Multi-Tenant',
+    description: 'A scalable multi-tenant SaaS platform for institutions: assessments, analytics and placement readiness.',
+    points: [
+      'Role-based access for Super Admins, Institution Admins, Faculty and Students.',
+      'Assessment management, reusable question banks, online exams, automated evaluation and result generation.',
+      'Interactive analytics dashboards to track scores, skill gaps and individual progress.',
+      'Institution onboarding, user, department and subscription management modules.',
+      'Personalized skill improvement recommendations and placement readiness tracking.',
+      'Secure database design with institution-level data isolation and role-based authorization.'
+    ],
+    github: '',
+    tags: ['Next.js', 'React.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma ORM', 'Tailwind CSS', 'Recharts', 'REST APIs']
+  },
+  {
+    title: 'WIFIChat Connect',
+    category: 'Real-time • Local Network',
+    description: 'A local Wi-Fi based chat web application.',
+    points: [
+      'Secure local-network chat with IP-based access control, real-time messaging, file/PDF sharing and typing indicators.',
+      'JWT authentication and role-based authorization, with an admin dashboard for user management and analytics.',
+      'Session tracking that logs login/logout times and computes online duration for audit and reporting.'
+    ],
+    github: 'https://github.com/Mukesh-356/chaty',
+    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'JWT', 'Multer']
+  },
+  {
+    title: 'School Website Platform',
+    category: 'Full Stack • Production',
+    description: 'A production-ready school website, deployed to production.',
+    points: [
+      'Built with React.js using advanced UI patterns.',
+      'Multiple role-based portals for students, staff and admin.',
+      'Scalable component architecture focused on performance and responsive user experience.'
+    ],
+    github: '',
+    tags: ['React.js', 'Node.js', 'MongoDB', 'REST APIs']
+  },
+  {
+    title: 'Music Streaming Web App',
+    category: 'MERN • Spotify-Inspired',
+    description: 'A full stack, Spotify-inspired music streaming application.',
+    points: [
+      'JWT-based authentication and role-based access control.',
+      'Real-time synchronized playback and live chat using Socket.IO for simultaneous multi-user sessions.',
+      'Admin dashboard to upload, update and delete songs using Multer and MongoDB.'
+    ],
+    github: 'https://github.com/Mukesh-356/spotify',
+    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'JWT', 'Multer']
+  }
+];
+
+const secondaryProjects = [
+  { title: 'High-Performance News Aggregator', lang: 'JavaScript' },
+  { title: 'Tech360', lang: 'Java' },
+  { title: 'Real-Time SSE Notification Server', lang: 'JavaScript' },
+  { title: 'LLM Prompt Router Architecture', lang: 'Python' },
+  { title: 'Event-Driven User Activity Service', lang: 'JavaScript' },
+  { title: 'PKI 2FA Core Microservice', lang: 'Python' }
+];
 
 const Projects = () => {
-  const projectsRef = useRef(null);
+  const ref = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: projectsRef.current,
-        start: "top 80%",
-      }
-    });
-
-    tl.fromTo(".project-card", {
-      y: 100,
-      opacity: 0,
-      rotationY: 90
-    }, {
-      y: 0,
-      opacity: 1,
-      rotationY: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: "back.out(1.7)"
-    });
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08 }
+    );
+    ref.current?.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+    return () => obs.disconnect();
   }, []);
 
-  const projects = [
-    {
-      title: "3D product Website",
-      description: "Modern, responsive portfolio website with smooth animations and interactive elements built with React and GSAP",
-      tech: ["React", "GSAP", "Tailwind CSS", "Framer Motion"],
-      category: "Full Stack",
-      gradient: "from-blue-500 to-purple-600",
-      liveDemo: "https://artin3d.fun",
-      caseStudy: "#"
-    },
-    {
-      title: "Hosipital  Management",
-      description: "Intelligent project management with AI-powered insights and real-time collaboration features",
-      tech: ["java script ", "mongo db ", "mern stack", "node js"],
-      category: "Full Stack",
-      gradient: "from-green-500 to-cyan-500",
-      liveDemo: "#",
-      caseStudy: "#"
-    },
-    {
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with React, Node.js, MongoDB and secure payment integration",
-      tech: ["React", "Node.js", "MongoDB", "Stripe"],
-      category: "Full Stack",
-      gradient: "from-orange-500 to-red-500",
-      liveDemo: "#",
-      caseStudy: "#"
-    },
-    {
-      title: "WIFI Chat LAN Based ",
-      description: "Real-time chat application for LAN based devices with predictive analytics",
-      tech: ["React", "socket io", "IP address", "mongo db "],
-      category: "Full Stack",
-      gradient: "from-purple-500 to-pink-500",
-      liveDemo: "#",
-      caseStudy: "#"
-    }
-  ];
-
-  const handleLiveDemo = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleCaseStudy = (url) => {
-    // For demo purposes, you can implement case study navigation
-    if (url === '#') {
-      alert('Case study page would open here');
-    } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   return (
-    <section id="projects" className="py-24 bg-transparent relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-blue-900/10 to-transparent pointer-events-none"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-purple-600 rounded-full filter blur-[100px] opacity-20 pointer-events-none"></div>
+    <section
+      id="projects"
+      ref={ref}
+      className="bg-white py-24 relative overflow-hidden"
+    >
+      <div className="grid-bg-pattern opacity-40" />
 
-      <div ref={projectsRef} className="max-w-6xl mx-auto px-4 relative z-10">
-
-        {/* Animated Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight">
-            Featured <span className="text-gradient">Projects</span>
-          </h2>
-          <p className="text-base text-gray-400 max-w-xl mx-auto font-light">
-            Crafting digital solutions that push the boundaries of innovation and user experience
-          </p>
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 z-10">
+        
+        {/* Featured Work Label */}
+        <div className="mb-6 reveal">
+          <span
+            className="px-4 py-1 text-xs font-bold uppercase tracking-wider text-gray-500 border border-gray-300 rounded-full bg-white"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            Featured Work
+          </span>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 perspective-1000">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="project-card group relative premium-card p-[1px] transform-style-3d hover:-translate-y-1 hover:rotate-x-1 transition-transform duration-500 hover:shadow-[0_15px_30px_rgba(0,0,0,0.5)]"
-            >
-              <div className="bg-[#0f0f0f] rounded-[1.4rem] h-full flex flex-col overflow-hidden relative z-10">
-                {/* Gradient Header */}
-                <div className={`h-40 bg-gradient-to-r ${project.gradient} relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-white/10 text-white px-3 py-1.5 rounded-full text-[10px] tracking-wider font-semibold border border-white/20 backdrop-blur-md">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4">
-                    <div className="text-white">
-                      <div className="text-4xl font-black mb-1 opacity-90 tracking-tighter">0{index + 1}</div>
-                      <span className="text-white/80 text-[9px] tracking-[0.2em] font-bold uppercase">PROJECT SHOWCASE</span>
-                    </div>
-                  </div>
+        {/* Big Heading */}
+        <h2
+          className="reveal text-gray-900 font-black tracking-tight mb-3"
+          style={{
+            fontFamily: "'Syne', sans-serif",
+            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            transitionDelay: '0.05s',
+          }}
+        >
+          Projects That Define My Journey
+        </h2>
 
-                  {/* Floating elements */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center backdrop-blur-lg border border-white/20 shadow-[0_8px_20px_rgba(0,0,0,0.3)] group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
-                      <span className="text-2xl font-bold text-white">🚀</span>
-                    </div>
+        {/* Subtitle */}
+        <p
+          className="reveal text-gray-500 max-w-xl text-sm mb-16 leading-relaxed"
+          style={{ fontFamily: "'Space Grotesk', sans-serif", transitionDelay: '0.1s' }}
+        >
+          A curated portfolio of production-grade platforms, full-stack microservices, and AI models built for scale and speed.
+        </p>
+
+        {/* Featured Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          {featuredProjects.map((proj, i) => (
+            <div key={i} className="reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
+              <div className="group relative h-full min-h-[420px] flex flex-col bg-white border border-gray-200 rounded-[2rem] p-2 pt-12 transition-all duration-300 hover:rotate-1 hover:border-[#ff2a2a]/50 hover:shadow-[0_20px_45px_rgba(255,42,42,0.12)]">
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-gray-300 to-gray-100 border border-gray-300" />
+                <div className="flex-1 flex flex-col bg-[#f4f4f4] group-hover:bg-[#fffdfb] rounded-[1.6rem] p-7 transition-colors duration-300">
+                  <span className="text-[13px] uppercase tracking-wider font-extrabold text-[#ff2a2a] mb-3">{proj.category}</span>
+                  <h3 className="text-2xl font-black text-gray-900 group-hover:text-[#ff2a2a] mb-4 transition-colors">{proj.title}</h3>
+                  <p className="text-base font-semibold text-gray-700 leading-relaxed mb-4">{proj.description}</p>
+                  <ul className="list-disc pl-4 space-y-2 text-sm text-gray-500 leading-relaxed mb-8 marker:text-[#ff2a2a]">
+                    {proj.points.map(p => <li key={p}>{p}</li>)}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap gap-2 mb-6">
+                    {proj.tags.map(tag => (
+                      <span key={tag} className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold text-gray-600">{tag}</span>
+                    ))}
                   </div>
+                  {proj.github && (
+                  <div className="border-t border-gray-200 pt-5">
+                    <a href={proj.github || undefined} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-[#ff2a2a] cursor-pointer">
+                      Source Code <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
+                  )}
                 </div>
-
-                {/* Project Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-pink-400 transition-all duration-300">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-400 mb-6 leading-relaxed text-sm font-light">
-                      {project.description}
-                    </p>
-
-                    {/* Tech Stack */}
-                    <div className="flex flex-wrap gap-2 mb-8">
-                      {project.tech.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="bg-white/5 text-gray-300 px-4 py-1.5 rounded-lg text-sm font-medium border border-white/10 group-hover:border-white/30 group-hover:text-white transition-all duration-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex space-x-4 pt-6 mt-auto">
-                    <button
-                      onClick={() => handleCaseStudy(project.caseStudy)}
-                      className="flex-1 flex justify-center items-center space-x-2 text-white font-semibold transition-all duration-300 px-4 py-3 rounded-xl border border-white/10 hover:border-blue-500 hover:bg-blue-500/10 group/link"
-                    >
-                      <span>Case Study</span>
-                      <span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
-                    </button>
-                    <button
-                      onClick={() => handleLiveDemo(project.liveDemo)}
-                      className="flex-1 flex justify-center items-center space-x-2 text-white font-semibold transition-all duration-300 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 group/link"
-                    >
-                      <span>Live Demo</span>
-                      <span className="transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300">↗</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Internal Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-24">
-          <button className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-            <div className="relative bg-black px-12 py-5 rounded-full font-bold text-lg transition-all duration-300 flex items-center space-x-3 border border-white/10">
-              <span className="text-white tracking-wide">Explore All Projects</span>
-              <span className="text-gray-400 group-hover:text-white transform group-hover:translate-x-2 transition-all duration-300">→</span>
-            </div>
-          </button>
+        <div className="reveal flex items-center gap-5 mb-10">
+          <h3 className="text-3xl font-black text-gray-900">System Logs &amp; Other Repositories</h3>
+          <div className="flex-1 h-px bg-gray-200" />
         </div>
+
+        {/* Secondary Grid (Smaller Cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {secondaryProjects.map((proj, i) => (
+            <div
+              key={i}
+              className="reveal bg-white border border-gray-150 rounded-2xl p-5 hover:border-[#ff2a2a]/30 hover:shadow-[0_15px_30px_rgba(255,42,42,0.03)] transition-all duration-300 flex justify-between items-center"
+              style={{ transitionDelay: `${i * 0.05}s` }}
+            >
+              <div>
+                <h4
+                  className="text-sm font-bold text-gray-900 tracking-tight mb-1"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  {proj.title}
+                </h4>
+                <p
+                  className="text-[9px] text-gray-400 font-bold uppercase tracking-wider"
+                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                >
+                  Repository Node Engine
+                </p>
+              </div>
+              <span
+                className="px-2.5 py-1 bg-gray-50 border border-gray-200 rounded-full text-[9px] font-bold text-gray-600"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                {proj.lang}
+              </span>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );

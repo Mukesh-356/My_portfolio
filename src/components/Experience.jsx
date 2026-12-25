@@ -1,258 +1,88 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
+import useReveal from './useReveal';
 
-const Experience = () => {
-  const experienceRef = useRef(null);
-  const skillBarsRef = useRef([]);
+const cards = [
+  ['Frontend Development', 'Responsive, interactive interfaces with React, JavaScript and Tailwind CSS.'],
+  ['Backend Development', 'Secure REST APIs, authentication and database integrations.'],
+  ['AI & Machine Learning', 'Intelligent applications using computer vision, NLP and LLMs.'],
+  ['Cloud & Deployment', 'Deploying apps with Docker, GitHub Actions and cloud platforms.'],
+];
+const jobs = [
+  {
+    role: 'AI Data Engineer', company: 'DivineCore Technologies Pvt Ltd', when: 'Aug 2026 – Oct 2026',
+    points: [
+      'Developed web application features based on tasks assigned by the team.',
+      'Performed data tuning work and completed assigned tasks over the three-month role.',
+    ],
+    tech: [],
+  },
+  {
+    role: 'Full Stack Developer Intern (MERN)', company: 'Echo Digital Works', when: 'Mar 2026 – Jul 2026',
+    points: [
+      'Built and maintained end-to-end features using React.js, Node.js and Express.js within an agile team.',
+      'Developed and consumed REST APIs with MongoDB persistence and JWT-based secure access control.',
+      'Participated in code reviews and unit/integration testing, and helped troubleshoot deployments.',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
+  },
+  {
+    role: 'Web Developer Intern', company: 'Yuga Yatra Private Limited', when: 'Oct 2025 – Dec 2025',
+    points: [
+      'Developed responsive web applications using React.js, JavaScript, HTML and CSS.',
+      'Collaborated with cross-functional teams to design and optimize user-friendly web solutions.',
+      'Improved application performance and user experience through component-based architecture.',
+    ],
+    tech: ['React.js', 'JavaScript', 'HTML', 'CSS'],
+  },
+];
 
-  useEffect(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: experienceRef.current,
-        start: "top 70%",
-      }
-    });
-
-    tl.fromTo(".experience-item", {
-      x: -50,
-      opacity: 0
-    }, {
-      x: 0,
-      opacity: 1,
-      duration: 0.8,
-      stagger: 0.2,
-      ease: "power3.out"
-    })
-    .fromTo(".skill-item", {
-      y: 30,
-      opacity: 0
-    }, {
-      y: 0,
-      opacity: 1,
-      duration: 0.6,
-      stagger: 0.1
-    }, "-=0.4");
-
-    // Animate skill bars on scroll
-    skillBarsRef.current.forEach((skillBar, index) => {
-      if (skillBar) {
-        gsap.to(skillBar, {
-          width: skillBar.dataset.level + '%',
-          duration: 1.5,
-          delay: 0.5 + index * 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: skillBar.parentElement,
-            start: "top 80%",
-          }
-        });
-      }
-    });
-  }, []);
-
-  const addToSkillBarsRef = (el) => {
-    if (el && !skillBarsRef.current.includes(el)) {
-      skillBarsRef.current.push(el);
-    }
-  };
-
-  const experiences = [
-    {
-      period: "2025 - Present",
-      role: "Software Developer",
-      company: "Yuga Yatra ",
-      description: "Developed web applications for various clients with modern technologies.",
-      achievements: [ "Reduced load times by 60%", "Implemented Word press and Fire Base"],
-      tech: ["React", "Node.js", "AWS", "MongoDB"]
-    },
-    {
-      period: "2025 - 2025+",
-      role: "Software Developer",
-      company: "Muthayammal Engineering College ",
-      description: "Developed web applications for various clients with modern technologies.",
-      achievements: [ "Reduced load times by 60%", "Implemented socket method "],
-      tech: ["React", "Node.js", "socket io", "MongoDB"]
-    }
-  ];
-
-  const skills = [
-    { 
-      category: "Frontend", 
-      items: [
-        { name: "React", level: 95 },
-        { name: "Vite", level: 85 },
-        { name: "JavaScript", level: 90 },
-        { name: "Tailwind CSS", level: 95 }
-      ] 
-    },
-    { 
-      category: "Backend", 
-      items: [
-        { name: "Node.js", level: 90 },
-        { name: "JavaScript", level: 80 },
-        { name: "MongoDB", level: 85 },
-        { name: "", level: 80 }
-      ] 
-    },
-    { 
-      category: "Tools & Cloud", 
-      items: [
-        { name: "Versal", level: 75 },
-        { name: "Railway", level: 70 },
-        { name: "Git", level: 95 },
-        { name: "Render", level: 80 }
-      ] 
-    }
-  ];
-
+export default function Experience() {
+  const ref = useReveal();
   return (
-    <section id="experience" className="py-20 bg-gray-900 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl opacity-10"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500 rounded-full filter blur-3xl opacity-10"></div>
-      
-      <div ref={experienceRef} className="max-w-6xl mx-auto px-6 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center mb-20">
-          <h2 className="text-5xl lg:text-6xl font-black text-white mb-6">
-            Experience & <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent glow-text">Skills</span>
-          </h2>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            My journey through the tech industry and the skills I've mastered along the way
-          </p>
+    <section id="expertise" ref={ref} className="bg-white py-24 overflow-hidden">
+      <div className="relative max-w-6xl mx-auto px-6">
+        <svg className="hidden md:block absolute inset-x-0 top-32 w-full h-[900px] pointer-events-none" viewBox="0 0 1000 900" preserveAspectRatio="none">
+          <path d="M320 120C520 200 640 20 760 100S150 250 260 400S800 420 750 570S250 650 350 780" fill="none" stroke="#555" strokeDasharray="7 7" />
+        </svg>
+        <div className="relative grid md:grid-cols-2 gap-y-10">
+          <div className="fx">
+            <h2 className="text-5xl font-black text-gray-900 leading-tight">Building<br />Modern Digital<br />Solutions with<br />Code &amp; AI</h2>
+            <p className="text-gray-500 mt-5 max-w-sm">Combining full-stack development, AI and cloud technologies to create scalable digital experiences.</p>
+          </div>
+          {cards.map(([t, d], i) => (
+            <div key={t} className={`hang justify-self-center ${i % 2 ? 'md:col-start-1' : 'md:col-start-2'}`} style={{ '--r': i % 2 ? '-6deg' : '6deg' }}>
+              <div>
+                <i className="text-xs">0{i + 1}</i>
+                <h3 className="font-black text-lg my-2">{t}</h3>
+                <p className="text-xs leading-relaxed">{d}</p>
+              </div>
+            </div>
+          ))}
+          <p className="fx hand self-center justify-self-center">Turning ideas into reality!</p>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          
-          {/* Work Experience */}
-          <div>
-            <h3 className="text-3xl font-bold text-white mb-8 flex items-center">
-              <span className="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center mr-4">
-                <span className="text-white font-bold">💼</span>
-              </span>
-              Work Experience
-            </h3>
-            <div className="space-y-8">
-              {experiences.map((exp, index) => (
-                <div
-                  key={index}
-                  className="experience-item bg-gray-800 rounded-2xl border border-gray-700 p-6 hover:border-cyan-500 transition-all duration-300 group"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h4 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
-                        {exp.role}
-                      </h4>
-                      <p className="text-cyan-400 font-semibold">{exp.company}</p>
-                    </div>
-                    <span className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      {exp.period}
-                    </span>
+        <h2 className="fx text-3xl font-black mt-24 mb-8">Professional Journey</h2>
+        <div className="relative pl-8 md:pl-12 border-l-2 border-[#ec1630]/25 space-y-8">
+          {jobs.map(job => (
+            <div key={job.company} className="fx relative">
+              <span className="absolute top-8 -left-[41px] md:-left-[57px] w-4 h-4 rounded-full bg-[#ec1630] ring-8 ring-[#ec1630]/15" />
+              <div className="bg-white border border-gray-200 rounded-3xl p-7 md:p-9 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#ec1630]/50 hover:shadow-[0_20px_45px_rgba(236,22,48,0.12)]">
+                <div className="flex flex-wrap justify-between items-start gap-3 mb-5">
+                  <div>
+                    <h3 className="text-xl md:text-2xl font-black text-gray-900">{job.role}</h3>
+                    <p className="text-[#ec1630] font-bold mt-1">{job.company}</p>
                   </div>
-                  <p className="text-gray-300 mb-4">{exp.description}</p>
-                  
-                  {/* Achievements */}
-                  <ul className="space-y-2 mb-4">
-                    {exp.achievements.map((achievement, i) => (
-                      <li key={i} className="flex items-center text-gray-300">
-                        <span className="w-2 h-2 bg-cyan-500 rounded-full mr-3 glow-text"></span>
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {exp.tech.map((tech, i) => (
-                      <span 
-                        key={i}
-                        className="bg-gray-700 text-cyan-300 px-3 py-1 rounded-lg text-sm font-medium border border-gray-600"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="px-4 py-2 rounded-full bg-gray-900 text-white text-xs font-bold">{job.when}</span>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Skills & Education */}
-          <div className="space-y-8">
-            {/* Skills */}
-            <div className="bg-gray-800 rounded-2xl border border-gray-700 p-6">
-              <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
-                <span className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
-                  <span className="text-white font-bold">⚡</span>
-                </span>
-                Technical Skills
-              </h3>
-              <div className="space-y-6">
-                {skills.map((skillGroup, index) => (
-                  <div key={index} className="skill-item">
-                    <h4 className="font-semibold text-cyan-400 mb-3">{skillGroup.category}</h4>
-                    <div className="space-y-3">
-                      {skillGroup.items.map((skill, i) => (
-                        <div key={i} className="group">
-                          <div className="flex justify-between mb-1">
-                            <span className="text-gray-300 group-hover:text-white transition-colors duration-300">
-                              {skill.name}
-                            </span>
-                            <span className="text-cyan-400 font-semibold">{skill.level}%</span>
-                          </div>
-                          <div className="w-full bg-gray-700 rounded-full h-3 overflow-hidden border border-gray-600">
-                            <div 
-                              ref={addToSkillBarsRef}
-                              data-level={skill.level}
-                              className="bg-gradient-to-r from-cyan-500 to-purple-500 h-3 rounded-full transition-all duration-1000 ease-out relative"
-                              style={{ width: '0%' }}
-                            >
-                              {/* Animated shine effect */}
-                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-shine"></div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Education */}
-            <div className="bg-gray-800 rounded-2xl border border-gray-700 p-6">
-              <h3 className="text-2xl font-bold text-white mb-4 flex items-center">
-                <span className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4">
-                  <span className="text-white font-bold">🎓</span>
-                </span>
-                Education
-              </h3>
-              <div className="space-y-4">
-                <div className="group">
-                  <h4 className="font-semibold text-white">Bachelor of Computer Science</h4>
-                  <p className="text-cyan-400">Muthayammal Engineering Collage </p>
-                  <p className="text-gray-400 text-sm">2023 - 2027</p>
-                </div>
-                <div className="group">
-                  <h4 className="font-semibold text-white">Microsoft Azure Certification</h4>
-                  <p className="text-gray-400 text-sm">2021 - Present</p>
+                <ul className="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-[#ec1630]">
+                  {job.points.map(point => <li key={point}>{point}</li>)}
+                </ul>
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {job.tech.map(t => <span key={t} className="px-3 py-1.5 rounded-lg bg-[#f4f4f4] text-xs font-bold text-gray-600">{t}</span>)}
                 </div>
               </div>
             </div>
-
-            {/* Download Resume */}
-            {/* <button 
-              onClick={() => window.open('https://drive.google.com/your-resume-link', '_blank')}
-              className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-2xl hover:shadow-cyan-500/25"
-            >
-              Download Resume PDF
-            </button> */}
-          </div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

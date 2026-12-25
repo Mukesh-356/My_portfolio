@@ -2,39 +2,62 @@ import { useState, useEffect } from 'react';
 import Loading from './components/Loading';
 import Header from './components/Header';
 import Home from './components/Home';
-import Projects from './components/Projects';
+import About from './components/About';
 import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Certifications from './components/Certifications';
 import Contact from './components/Contact';
-import AudioPlayer from './components/AudioPlayer';
+import Footer from './components/Footer';
+
+
+
+// refresh always starts from the top
+window.history.scrollRestoration = 'manual';
+
 function App() {
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const initScrollTrigger = async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      const gsap = await import('gsap');
-      gsap.gsap.registerPlugin(ScrollTrigger);
-    };
-    initScrollTrigger();
-  }, []);
+    if (loading) {
+      const timer = setTimeout(() => setLoading(false), 3700);
+      return () => clearTimeout(timer);
+    }
+  }, [loading]);
 
-  if (loading) {
-    return <Loading setLoading={setLoading} />;
-  }
+  // Track active section on scroll
+  useEffect(() => {
+    if (loading) return;
+    const sections = ['home', 'about', 'expertise', 'skills', 'projects', 'certifications', 'contact'];
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 100;
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight) {
+          setActiveSection(id);
+          break;
+        }
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [loading]);
 
   return (
-    <div className="App relative bg-black text-white min-h-screen">
-      {/* Aurora Ambient Background Component can be placed globally or per section, putting here globally */}
-      <div className="aurora-bg"></div>
-
+    <div style={{ background: '#f8f8f8', minHeight: '100vh' }}>
+      {loading && <Loading />}
       <Header activeSection={activeSection} setActiveSection={setActiveSection} />
-      <Home />
-
-      <Projects />
-      <Experience />
-      <Contact />
-      <AudioPlayer />
+      <main>
+        <Home />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
